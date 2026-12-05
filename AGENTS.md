@@ -13,7 +13,7 @@
 
 ## スタック
 
-- 実行環境: Node.js 24.22 以上（または 26.12 以上）、pnpm
+- 実行環境: Node.js 24.22 以上（または 26.12 以上）、pnpm 12（`devEngines` と CI の `pnpm/action-setup` の version を揃える）
 - ツールチェーン: Vite+（`vp`）。Vite 8・Vitest 5・Oxlint・Oxfmt を同梱
 - フレームワーク: Void（`void` / `@void/react`）。ページは SSR、デプロイ先は Cloudflare Workers
 - UI: React 19（React Compiler 有効）、Mantine 10（`10.0.0-alpha.0` に固定）
@@ -109,6 +109,9 @@ SSR した画面は、JavaScript が読み込まれる（ハイドレーショ�
 - Mantine 10 の既定パレットは OKLCH。`--mantine-color-*` の値を hex 前提で扱わない
 - `@mantine/*` は alpha のため、すべて同じバージョンに完全一致で固定する。上げるときは
   `alpha.mantine.dev` の changelog と 9.x → 10.x 移行ガイドを確認する
+- `pnpm-workspace.yaml` の `minimumReleaseAge`（公開から24時間たっていないパッケージは入れない）から
+  `@mantine/core`・`@mantine/hooks` だけを外している。Mantine の別パッケージを足すときはここにも追加する。
+  それ以外のパッケージを除外に足して回避しないこと
 
 ### 6. React Compiler
 

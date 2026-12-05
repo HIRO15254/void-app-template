@@ -13,7 +13,7 @@ VoidZero と Cloudflare の最新スタックで組んだ、認証つきのア�
 ## 必要なもの
 
 - Node.js 24.22 以上（または 26.12 以上）
-- pnpm 10
+- pnpm 12.26 以上（`devEngines` で指定。違う版だと自動で取得される）
 
 ## はじめかた
 
@@ -24,6 +24,9 @@ pnpm dev              # http://localhost:5173
 ```
 
 `/signup` でアカウントを作ると、`/dashboard` でメモを使えます。
+
+インストールでは、公開から24時間たっていないパッケージを入れない設定にしています（`pnpm-workspace.yaml` の `minimumReleaseAge`）。
+alpha として固定している Mantine だけは、この確認から外しています。
 
 ## よく使うコマンド
 
